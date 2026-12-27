@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UpahDiam: Private Payroll for Seasonal Workers (AnomaPay)</title>
+<meta name="description" content="UpahDiam (quiet wages) plans shielded payroll batches for seasonal and cooperative workers using real AnomaPay Pay Addresses, with selective-disclosure receipts." />
+  <script type="module" crossorigin src="./assets/index-lYDLxhfT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BuYoWUzL.css">
+</head>
+<body>
+<header>
+  <h1>UpahDiam <span class="tag">quiet wages</span></h1>
+  <p class="lede">Private payroll for seasonal and cooperative workers, built on AnomaPay.
+  On a public chain, every wage is public forever: coworkers, middlemen and strangers can read
+  exactly what each picker earned. UpahDiam plans the batch so the public sees only the total,
+  each worker keeps a receipt they can open selectively, and nobody else's wage is exposed.</p>
+  <p class="badge-row">
+    <span class="badge">BNB Chain Privacy Hackathon</span>
+    <span class="badge">Track: Onchain Privacy Made Easy (AnomaPay)</span>
+    <span class="badge warn">Demo data is synthetic</span>
+  </p>
+</header>
+
+<main>
+  <section id="identity">
+    <h2>1. Worker identity: a real AnomaPay Pay Address</h2>
+    <p>Generated in your browser with <code>@anomaorg/anoma-app-sdk</code>
+    (<code>createUserKeyring</code> + <code>getPayAddressFromKeyring</code>).
+    A Pay Address is 135 bytes (four public keys + CRC32 checksum), Base58-encoded.
+    It is safe to share: it can receive shielded pay, it cannot spend.</p>
+    <button id="gen-identity">Generate my Pay Address</button>
+    <div id="identity-out" class="out" aria-live="polite"></div>
+    <h3>Check any Pay Address</h3>
+    <div class="row">
+      <input id="check-input" placeholder="Paste a Pay Address to validate and decode" size="60" />
+      <button id="check-btn">Validate + decode</button>
+    </div>
+    <div id="check-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="planner">
+    <h2>2. Batch payroll planner (employer side)</h2>
+    <p id="demo-label"></p>
+    <div class="row">
+      <label>Period <input id="period" size="28" /></label>
+      <button id="load-demo">Load synthetic demo batch</button>
+      <button id="add-row">Add worker</button>
+    </div>
+    <table id="batch-table">
+      <thead><tr><th>Alias (pseudonym)</th><th>Pay Address</th><th>Wage (USDT)</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="plan-out" class="out" aria-live="polite"></div>
+    <div class="row">
+      <button id="export-csv">Export CSV</button>
+      <button id="export-json">Export JSON</button>
+      <button id="make-receipts">Create receipt commitments</button>
+      <button id="send-shielded">Send shielded batch</button>
+    </div>
+    <div id="send-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="aggregate">
+    <h2>3. Public aggregate view (what everyone else sees)</h2>
+    <p>This is the dashboard a cooperative can publish for transparency.
+    Total and headcount only. No per-worker amounts, ever.</p>
+    <div id="aggregate-out" class="cards"></div>
+  </section>
+
+  <section id="receipts">
+    <h2>4. Selective-disclosure receipts</h2>
+    <p>Each receipt commitment is SHA-256 over {alias, amount, period, salt}.
+    The employer stores only commitments. The worker keeps the opening and can
+    prove income to a bank or cooperative by revealing just their own receipt.</p>
+    <div id="receipts-out" class="out"></div>
+    <h3>Verify an opening</h3>
+    <div class="row">
+      <input id="verify-commitment" placeholder="Commitment (hex)" size="40" />
+      <input id="verify-opening" placeholder='Opening JSON {"alias":...,"amountCents":...,"period":...,"salt":...}' size="50" />
+      <button id="verify-btn">Verify</button>
+    </div>
+    <div id="verify-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="leakage">
+    <h2>5. Privacy leakage checker: public vs hidden, step by step</h2>
+    <p>Privacy is not magic. Here is exactly what an outside observer learns at
+    each step of a shielded payroll run, including the honest edges.</p>
+    <table id="leakage-table">
+      <thead><tr><th>Step</th><th>Public sees</th><th>Stays hidden</th><th>Watch out</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="status">
+    <h2>Integration status (honest)</h2>
+    <ul>
+      <li><strong>Real today:</strong> keyring generation, Pay Address derivation, validation and decoding via the official SDK, in-browser. Batch planning, duplicate/invalid checks, exports, receipt commitments.</li>
+      <li><strong>Blocked on credentials:</strong> the shielded mint, transfer and burn flow needs Heliax backend/indexer/Envio credentials. The send button reports this instead of faking a transaction.</li>
+      <li><strong>Next:</strong> wire credentials, run one testnet batch end to end, then pilot with one cooperative.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>UpahDiam. Demo cooperative and workers are fictional; Pay Addresses generated on this page are real.
+  No wallet connection, no deposits, nothing is sent anywhere.</p>
+</footer>
+
+</body>
+</html>
