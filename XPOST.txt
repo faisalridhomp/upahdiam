@@ -1,0 +1,13 @@
+UpahDiam (quiet wages): private payroll for seasonal and cooperative workers, built on AnomaPay for the BNB Chain Privacy Hackathon.
+
+On a public chain every wage is public forever. UpahDiam plans the batch so the public sees only the total, each worker gets a real Pay Address via the official SDK, and a receipt they can open selectively to prove income to a bank without exposing anyone else's pay.
+
+Working today: keyring + Pay Address generation, validation and decoding, batch planner with duplicate/invalid checks, privacy leakage checker, SHA-256 receipt commitments with Merkle root per batch, public aggregate dashboard.
+
+Honest status: the shielded send waits on Heliax backend credentials. No fake transaction hash, the wiring steps are in the repo.
+
+Demo: <APP_URL>
+Code: <REPO_URL>
+Video: <VIDEO_URL>
+
+#BNBChain #AnomaPay #Privacy
