@@ -131,9 +131,9 @@ Design choices worth noting:
 
 ## Submission checklist (HackQuest, 4 links)
 
-- [ ] Codebase link (push this repo)
-- [ ] App website link (deploy `dist/`)
+- [x] Codebase: https://github.com/faisalridhomp/upahdiam
+- [x] App: https://faisalridhomp.github.io/upahdiam/
 - [ ] X post link (text in `XPOST.txt`)
-- [ ] Video pitch link (script + storyboard in `PITCH.md`)
+- [x] Video pitch: pitch.mp4 in this repo (73s, captions burned in)
 
 License: MIT for this entry's code. The AnomaPay SDK is Apache-2.0.

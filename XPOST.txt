@@ -6,8 +6,8 @@ Working today: keyring + Pay Address generation, validation and decoding, batch 
 
 Honest status: the shielded send waits on Heliax backend credentials. No fake transaction hash, the wiring steps are in the repo.
 
-Demo: <APP_URL>
-Code: <REPO_URL>
-Video: <VIDEO_URL>
+Demo: https://faisalridhomp.github.io/upahdiam/
+Code: https://github.com/faisalridhomp/upahdiam
+Video: https://github.com/faisalridhomp/upahdiam/blob/main/pitch.mp4
 
 #BNBChain #AnomaPay #Privacy
